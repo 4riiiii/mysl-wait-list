@@ -1,7 +1,6 @@
 import { useState, Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Environment } from "@react-three/drei";
-import BrainModel from "./BrainModel";
 import NeuralParticles from "./NeuralParticles";
 
 function Scene({ lightingTone = 0 }: { lightingTone?: number }) {
@@ -23,7 +22,6 @@ function Scene({ lightingTone = 0 }: { lightingTone?: number }) {
         color="#4466ff"
       />
       <ambientLight intensity={0.12} />
-      <BrainModel lightingTone={lightingTone} />
       <NeuralParticles lightingTone={lightingTone} />
       <Environment preset="studio" environmentIntensity={0.3} />
     </>
