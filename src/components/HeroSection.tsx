@@ -171,6 +171,7 @@ function WaitlistForm() {
           >
             <div className="relative flex-1">
               <input
+                id="waitlist-email"
                 type="email"
                 value={email}
                 onChange={(e) => {
@@ -180,16 +181,20 @@ function WaitlistForm() {
                 placeholder="Enter your email"
                 disabled={state.status === "loading"}
                 aria-label="Email address"
+                aria-invalid={state.status === "error"}
+                aria-describedby={state.status === "error" ? "waitlist-error" : undefined}
                 className="w-full rounded-full border border-mysl-muted/30 bg-[#1a1a1a] px-5 py-3 font-sans text-sm text-mysl-offwhite placeholder-mysl-muted outline-none transition-all duration-300 focus:border-mysl-red/50 focus:ring-1 focus:ring-mysl-red/30 disabled:opacity-50"
               />
               <AnimatePresence>
                 {state.status === "error" && (
                   <motion.p
+                    id="waitlist-error"
                     key="error"
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     className="absolute -bottom-5 left-5 font-sans text-[11px] text-mysl-red"
+                    role="alert"
                   >
                     {(state as { status: "error"; message: string }).message}
                   </motion.p>
@@ -200,6 +205,7 @@ function WaitlistForm() {
             <button
               type="submit"
               disabled={state.status === "loading"}
+              aria-busy={state.status === "loading"}
               className="group relative flex shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full bg-mysl-red px-7 py-3 font-sans text-sm font-bold text-mysl-offwhite transition-all duration-300 hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {state.status === "loading" && (
